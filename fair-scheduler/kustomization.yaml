@@ -1,0 +1,9 @@
+# The fair-scheduler alone. Normally installed together with the status service: kubectl apply -k deploy
+#   kubectl apply -k fair-scheduler        # install / update
+#   kubectl delete -k fair-scheduler       # remove (release queued jobs first, see README)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deploy/namespace-rbac.yaml
+  - deploy/scheduler-deployment.yaml
+  - deploy/webhook.yaml
